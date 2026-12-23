@@ -1,0 +1,267 @@
+:root {
+  --navy: #3f3a34;
+  --orange: #e8833a;
+  --ink: #4a423b;
+  --bg: #fdf6ee;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* 滚动淡入 */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 首屏 */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(rgba(63, 58, 52, 0.45), rgba(232, 131, 58, 0.35)),
+    url('IMG_HERO');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 0 24px;
+}
+
+.hero-inner {
+  max-width: 720px;
+}
+
+.hero-hello {
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.hero-name {
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-tagline {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  margin-bottom: 32px;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--orange);
+  color: #fff;
+}
+
+.btn-outline {
+  border: 1.5px solid #fff;
+  color: #fff;
+}
+
+/* 区块通用 */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--orange);
+  margin: 12px auto 0;
+}
+
+/* 关于我 */
+.about-card {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 10px 30px rgba(63, 58, 52, 0.08);
+  text-align: center;
+}
+
+.about-unit {
+  font-size: 1.15rem;
+  color: var(--orange);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.about-desc {
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 课程卡片 */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.course-card {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(63, 58, 52, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(63, 58, 52, 0.14);
+}
+
+.course-icon {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+
+.course-name {
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.course-desc {
+  font-size: 0.95rem;
+}
+
+/* 数据统计 */
+#stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.stat-item {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 36px 20px;
+  box-shadow: 0 10px 30px rgba(63, 58, 52, 0.08);
+}
+
+.stat-num {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* 联系方式 */
+#contact {
+  text-align: center;
+}
+
+.contact-text {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+}
+
+.contact-mail {
+  display: inline-block;
+  font-size: 1.3rem;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.contact-mail:hover {
+  color: var(--orange);
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 28px 24px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(63, 58, 52, 0.1);
+}
+
+/* 移动端 */
+@media (max-width: 760px) {
+  .section {
+    padding: 56px 20px;
+  }
+
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #stats {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card {
+    padding: 28px 20px;
+  }
+}
